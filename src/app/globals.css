@@ -3,6 +3,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --navy: #1e3a8a;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --border: #e5e7eb;
 }
 
 @theme inline {
@@ -12,15 +16,83 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Times New Roman", Times, serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100%;
+    background: white !important;
+  }
+
+  .page-container {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0.4in 0.5in !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+  }
+
+  @page {
+    margin: 0;
+    size: letter;
+  }
+}
+
+/* Page styling for screen */
+@media screen {
+  .page-container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 18px;
+    background: white;
+    min-height: 100vh;
+  }
+}
+
+/* Mobile styles */
+@media screen and (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  .page-container {
+    padding: 12px;
+    padding-top: 70px; /* Space for menu button */
+  }
+
+  /* Better touch targets */
+  button, input, textarea, select {
+    min-height: 44px;
+    font-size: 16px !important; /* Prevents iOS zoom */
+  }
+
+  /* Adjust resume header for mobile */
+  .job-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better input focus styles */
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
 }
